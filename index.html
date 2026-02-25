@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>동균전기 - 핵발전소 운영 시뮬레이터</title>
+    <meta name="description" content="핵발전소를 운영하며 수익과 안전 사이의 딜레마에 직면하는 전략 시뮬레이션">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- 상단 HUD -->
+    <header id="top-bar">
+        <div class="hud-left">
+            <div class="logo"><span class="logo-icon">⚛</span><span class="logo-text">동균전기</span></div>
+            <div class="game-time">
+                <span class="time-item"><span class="time-label">연차</span><span class="time-value"
+                        id="stat-year">1</span></span>
+                <span class="time-item"><span class="time-label">일</span><span class="time-value"
+                        id="stat-day">1</span></span>
+                <span class="time-item"><span class="time-label">계절</span><span class="time-value"
+                        id="stat-season">봄</span></span>
+            </div>
+        </div>
+        <div class="hud-center">
+            <div class="stat-group">
+                <div class="stat-item"><span class="stat-icon">💰</span><span class="stat-label">자금</span><span
+                        class="stat-value" id="stat-money">50,000</span><span class="stat-unit">만원</span></div>
+                <div class="stat-item"><span class="stat-icon">🔬</span><span class="stat-label">RP</span><span
+                        class="stat-value" id="stat-rp">0</span></div>
+                <div class="stat-item"><span class="stat-icon">👥</span><span class="stat-label">여론</span><span
+                        class="stat-value" id="stat-opinion">70</span></div>
+                <div class="stat-item"><span class="stat-icon">🏛️</span><span class="stat-label">정부</span><span
+                        class="stat-value" id="stat-gov">70</span></div>
+                <div class="stat-item prestige-item"><span class="stat-icon">⭐</span><span
+                        class="stat-label">명성</span><span class="stat-value" id="stat-prestige">0</span></div>
+            </div>
+        </div>
+        <div class="hud-right">
+            <div class="notif-btn" id="notif-btn" title="알림">🔔 <span class="notif-count" id="notif-count">0</span>
+            </div>
+            <div class="speed-controls">
+                <button class="speed-btn active" id="btn-pause" title="일시정지">⏸</button>
+                <button class="speed-btn" id="btn-speed1" title="1배속">▶</button>
+                <button class="speed-btn" id="btn-speed2" title="2배속">▶▶</button>
+                <button class="speed-btn" id="btn-speed3" title="3배속">▶▶▶</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 탭 내비게이션 -->
+    <nav id="tab-nav">
+        <button class="tab-btn active" data-tab="dashboard">🏠 대시보드</button>
+        <button class="tab-btn" data-tab="economy">💰 경제</button>
+        <button class="tab-btn" data-tab="staff">👥 인사</button>
+        <button class="tab-btn" data-tab="politics">🏛️ 정치</button>
+        <button class="tab-btn" data-tab="research">🔬 연구</button>
+        <button class="tab-btn" data-tab="facilities">🏗️ 시설</button>
+        <button class="tab-btn" data-tab="market">📊 시장</button>
+        <button class="tab-btn" data-tab="news">📰 뉴스</button>
+        <button class="tab-btn" data-tab="prestige">⭐ 명성</button>
+    </nav>
+
+    <!-- 메인 컨텐츠 -->
+    <main id="game-main">
+        <!-- 탭 패널들 -->
+        <div id="tab-dashboard" class="tab-panel active"></div>
+        <div id="tab-economy" class="tab-panel"></div>
+        <div id="tab-staff" class="tab-panel"></div>
+        <div id="tab-politics" class="tab-panel"></div>
+        <div id="tab-research" class="tab-panel"></div>
+        <div id="tab-facilities" class="tab-panel"></div>
+        <div id="tab-market" class="tab-panel"></div>
+        <div id="tab-news" class="tab-panel"></div>
+        <div id="tab-prestige" class="tab-panel"></div>
+    </main>
+
+    <!-- 하단 이벤트 티커 -->
+    <footer id="bottom-bar">
+        <div class="ticker" id="event-ticker"></div>
+        <div class="achievement-bar">🏆 <span id="achievement-progress">0/0</span></div>
+    </footer>
+
+    <!-- 미니게임 오버레이 -->
+    <div id="minigame-overlay" class="overlay"></div>
+
+    <!-- 게임 오버 오버레이 -->
+    <div id="game-overlay" class="overlay">
+        <div class="overlay-content">
+            <h1 id="overlay-title" class="overlay-title"></h1>
+            <div id="overlay-text" class="overlay-text"></div>
+            <button id="overlay-btn" class="overlay-btn">다시 시작</button>
+            <button id="overlay-prestige-btn" class="overlay-btn prestige-btn" style="display:none">⭐ 환생 (명성
+                획득)</button>
+        </div>
+    </div>
+
+    <!-- JS 로드 순서 -->
+    <script src="js/gameState.js"></script>
+    <script src="js/sound.js"></script>
+    <script src="js/save.js"></script>
+    <script src="js/prestige.js"></script>
+    <script src="js/staff.js"></script>
+    <script src="js/facilities.js"></script>
+    <script src="js/market.js"></script>
+    <script src="js/economy.js"></script>
+    <script src="js/reactor.js"></script>
+    <script src="js/techTree.js"></script>
+    <script src="js/accident.js"></script>
+    <script src="js/minigames.js"></script>
+    <script src="js/external.js"></script>
+    <script src="js/reputation.js"></script>
+    <script src="js/scandal.js"></script>
+    <script src="js/tutorial.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
